@@ -6,6 +6,7 @@
   const phone = "918123410118";
   const whatsapp = (message) => "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
   const answers = [
+    {keys:["enrol","enroll","admission","admissions","join","joining","register","registration","apply","application","book a seat"],reply:"To enquire about enrolment, contact the academy to confirm the current batch, availability, timings and registration process. The listed integrated 40-day program fee is ₹30,000, with three instalments available.",link:{label:"Enquire about enrolment on WhatsApp",url:whatsapp("Hello Amreen's Academy, I would like to enquire about enrolling in the 40-day program. Please share the current batch and registration details.")}},
     {keys:["fee","fees","price","pricing","cost","how much","payment","amount","₹","rupee"],reply:"The listed fee for the integrated 40-day Beauty & Makeup program is ₹30,000. Three instalments are available. Please WhatsApp the academy to confirm the instalment amounts and payment dates."},
     {keys:["40 day","40-day","duration","how long","days","length of course","course duration"],reply:"The featured Beauty & Makeup program runs for 40 days. Contact the academy to confirm the next batch dates, daily timings and current availability."},
     {keys:["installment","instalment","emi","split payment","pay in parts","three payments"],reply:"The ₹30,000 integrated program has a three-instalment payment option. The exact amounts and due dates should be confirmed directly with the academy."},
@@ -25,10 +26,6 @@
     {keys:["visit","studio","appointment","come","meet"],reply:"You can contact the academy to arrange a studio visit and confirm a suitable time before travelling.",link:{label:"Arrange a visit on WhatsApp",url:whatsapp("Hello, I would like to arrange a visit to Amreen's Academy. Please share available timings.")}},
     {keys:["service","services","salon","makeover","beautician","bridal service"],reply:"The academy's public profile mentions makeup, mehendi and beautician services. Please WhatsApp the academy to confirm which services and appointments are currently available."}
   ];
-
-  const style = document.createElement("link");
-  style.rel = "stylesheet"; style.href = "css/chatbot.css";
-  document.head.appendChild(style);
 
   const launcher = document.createElement("button");
   launcher.className = "aa-chat-launcher";
