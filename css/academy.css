@@ -101,3 +101,27 @@ body .course-card-expanded .course-card-body li { font-size: 13px; }
   #courses .course-program-note-copy h3 { font-size: 21px; }
   #courses .course-program-note .course-program-note-cta { justify-self: start; }
 }
+
+/* Keep compact actions usable inside narrow conversation panels. */
+body .aa-chat-panel .aa-chat-send {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+}
+body .aa-chat-panel .aa-chat-send svg { width: 18px; height: 18px; }
+body .aa-chat-panel .aa-chat-chip,
+body #courses .course-card-link {
+  padding: 8px 13px;
+  min-height: 34px;
+  font-size: 12px;
+  background: linear-gradient(120deg, #14385f, #07182f) !important;
+}
+#courses .mobile-course-controls button {
+  width: 40px !important;
+  height: 36px !important;
+  min-height: 36px;
+  border-radius: 999px !important;
+  background: linear-gradient(120deg, #29486d, #102846) !important;
+}
