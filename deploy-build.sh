@@ -7,6 +7,7 @@ mkdir -p public/assets
 for page in index.html about.html courses.html professional-makeup.html skin-aesthetics.html hair-styling.html bridal-artistry.html 45-day-course.html faculty.html student-success.html blog.html faqs.html contact.html; do
   cp "$page" public/
 done
+cp robots.txt sitemap.xml public/
 cp -R css public/
 cp -R js public/
 cp -R assets/. public/assets/

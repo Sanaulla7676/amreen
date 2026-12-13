@@ -5,28 +5,6 @@
 
   const phone = "918123410118";
   const whatsapp = (message) => "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
-  const answers = [
-    {keys:["enrol","enroll","admission","admissions","join","joining","register","registration","apply","application","book a seat"],reply:"To enquire about enrolment, contact the academy to confirm the current batch, availability, timings and registration process. The listed integrated 40-day program fee is ₹30,000, with three instalments available.",link:{label:"Enquire about enrolment on WhatsApp",url:whatsapp("Hello Amreen's Academy, I would like to enquire about enrolling in the 40-day program. Please share the current batch and registration details.")}},
-    {keys:["fee","fees","price","pricing","cost","how much","payment","amount","₹","rupee"],reply:"The listed fee for the integrated 40-day Beauty & Makeup program is ₹30,000. Three instalments are available. Please WhatsApp the academy to confirm the instalment amounts and payment dates."},
-    {keys:["40 day","40-day","duration","how long","days","length of course","course duration"],reply:"The featured Beauty & Makeup program runs for 40 days. Contact the academy to confirm the next batch dates, daily timings and current availability."},
-    {keys:["installment","instalment","emi","split payment","pay in parts","three payments"],reply:"The ₹30,000 integrated program has a three-instalment payment option. The exact amounts and due dates should be confirmed directly with the academy."},
-    {keys:["certificate","certification","certified","qualification"],reply:"The academy provides its course certificate after successful completion of the 40-day integrated program. The website does not claim external accreditation."},
-    {keys:["makeup","make up","make-up","makeup artist","beauty course","courses","course","training","learn"],reply:"The academy features one integrated 40-day Beauty & Makeup program covering four learning areas: Professional Makeup Artistry, Skin & Aesthetics, Hair Styling and Bridal Artistry. The listed full fee is ₹30,000. Three instalments are available."},
-    {keys:["bridal","bride","wedding makeup"],reply:"Bridal Artistry is one of the four learning areas included in the integrated 40-day Beauty & Makeup program. It covers bridal look planning, complexion and eye details, hair coordination and finishing."},
-    {keys:["skin","aesthetic","facial","skincare"],reply:"Skin & Aesthetics is one of the four learning areas in the integrated 40-day program. The published topics include skin types and preparation, product and tool awareness, hygiene and client-care fundamentals."},
-    {keys:["hair","hairstyle","hair style","styling"],reply:"Hair Styling is included in the integrated 40-day program. Published learning themes include preparation, sectioning, shape, structure, styling and finishing."},
-    {keys:["mehendi","mehndi","henna"],reply:"The academy's public profile mentions mehendi along with makeup and beautician services. Please contact the academy directly to confirm current training or appointment availability."},
-    {keys:["address","location","where","directions","map","reach","located"],reply:"Amreen's Academy is listed at #23, Bharath Nagar, Ashwath Nagar, 2nd Stage, Thanisandra Main Road, Bengaluru, Karnataka 560077. You can open directions in Google Maps.",link:{label:"Open Google Maps",url:"https://www.google.com/maps/search/?api=1&query=Amreens%20academy%20%26%20makeover%20studio&query_place_id=ChIJb3bteaUXrjsRIJOmc2EQrmY"}},
-    {keys:["contact","phone","number","call","whatsapp","talk","speak","message"],reply:"You can call or WhatsApp Amreen's Academy at +91 81234 10118. The academy is also on Instagram at @amreenkhanum60.",link:{label:"Chat on WhatsApp",url:whatsapp("Hello Amreen's Academy, I have an enquiry.")}},
-    {keys:["batch","batches","schedule","timing","timings","start date","start","when","next class","availability"],reply:"The website does not publish confirmed upcoming batch dates or class timings. Please WhatsApp the academy for the latest schedule and availability.",link:{label:"Ask about current batches",url:whatsapp("Hello, please share the latest batch dates, class timings and availability.")}},
-    {keys:["syllabus","curriculum","topics","what will i learn","modules","subjects"],reply:"The integrated 40-day program covers Professional Makeup Artistry, Skin & Aesthetics, Hair Styling and Bridal Artistry. Contact the academy to request the detailed syllabus and kit requirements."},
-    {keys:["beginner","beginner friendly","no experience","newbie","start from zero","eligibility","who can join"],reply:"The website describes the program for aspiring beauty professionals, but it does not publish formal eligibility requirements. Contact the academy to confirm whether the current batch is suitable for your experience level."},
-    {keys:["online","online course","distance","remote"],reply:"The website does not confirm an online or distance-learning option. Please contact the academy to check the available learning format."},
-    {keys:["job","placement","career","work","employment","salary"],reply:"The academy describes its training as career-focused, with practical learning and expert guidance. Specific job-placement guarantees or salary outcomes are not published, so please confirm directly with the academy."},
-    {keys:["visit","studio","appointment","come","meet"],reply:"You can contact the academy to arrange a studio visit and confirm a suitable time before travelling.",link:{label:"Arrange a visit on WhatsApp",url:whatsapp("Hello, I would like to arrange a visit to Amreen's Academy. Please share available timings.")}},
-    {keys:["service","services","salon","makeover","beautician","bridal service"],reply:"The academy's public profile mentions makeup, mehendi and beautician services. Please WhatsApp the academy to confirm which services and appointments are currently available."}
-  ];
-
   const launcher = document.createElement("button");
   launcher.className = "aa-chat-launcher";
   launcher.type = "button";
@@ -41,7 +19,7 @@
   panel.setAttribute("role","dialog");
   panel.setAttribute("aria-label","Amreen Academy chat assistant");
   panel.setAttribute("aria-modal","false");
-  panel.innerHTML = '<div class="aa-chat-head"><div class="aa-chat-brand"><span class="aa-chat-mark" aria-hidden="true">A</span><div class="aa-chat-head-copy"><strong>Amreen\'s Academy</strong><span>Website assistant · Instant replies</span></div></div><button class="aa-chat-close" type="button" aria-label="Close chat">×</button></div><div class="aa-chat-messages" id="aa-chat-messages" aria-live="polite" aria-relevant="additions"></div><div class="aa-chat-quick" id="aa-chat-quick"><button class="aa-chat-chip" type="button">Courses</button><button class="aa-chat-chip" type="button">Course fees</button><button class="aa-chat-chip" type="button">Duration</button><button class="aa-chat-chip" type="button">Location</button><button class="aa-chat-chip" type="button">Admissions</button></div><form class="aa-chat-compose" id="aa-chat-form"><input class="aa-chat-input" id="aa-chat-input" type="text" maxlength="240" autocomplete="off" placeholder="Type your question..." aria-label="Type your question" required><button class="aa-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="M9.7 13.3 21 3"/></svg></button></form><div class="aa-chat-foot">For confirmed details, <a class="aa-chat-wa" href="'+whatsapp("Hello Amreen's Academy, I have an enquiry.")+'" target="_blank" rel="noopener noreferrer">message the academy on WhatsApp</a>.</div>';
+  panel.innerHTML = '<div class="aa-chat-head"><div class="aa-chat-brand"><span class="aa-chat-mark" aria-hidden="true">A</span><div class="aa-chat-head-copy"><strong>Amreen\'s Academy</strong><span>Automated course assistant</span></div></div><button class="aa-chat-close" type="button" aria-label="Close chat">×</button></div><div class="aa-chat-messages" id="aa-chat-messages" aria-live="polite" aria-relevant="additions"></div><div class="aa-chat-quick" id="aa-chat-quick"><button class="aa-chat-chip" type="button">Courses</button><button class="aa-chat-chip" type="button">Course fees</button><button class="aa-chat-chip" type="button">Duration</button><button class="aa-chat-chip" type="button">Location</button><button class="aa-chat-chip" type="button">Admissions</button></div><form class="aa-chat-compose" id="aa-chat-form"><input class="aa-chat-input" id="aa-chat-input" type="text" maxlength="240" autocomplete="off" placeholder="Type your question..." aria-label="Type your question" required><button class="aa-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="M9.7 13.3 21 3"/></svg></button></form><div class="aa-chat-foot">Need a person? <a class="aa-chat-wa" href="'+whatsapp("Hello Amreen's Academy, I have an enquiry.")+'" target="_blank" rel="noopener noreferrer">Message the academy on WhatsApp</a>.</div>';
 
   document.body.appendChild(launcher);
   document.body.appendChild(panel);
@@ -64,25 +42,55 @@
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
   }
-  function normalize(value){
-    return value.toLowerCase().replace(/[^a-z0-9₹\s-]/g," ").replace(/\s+/g," ").trim();
-  }
-  function answerFor(question){
-    const q = normalize(question);
-    let best = null, bestScore = 0;
-    for(const item of answers){
-      let score = 0;
-      for(const raw of item.keys){
-        const key = normalize(raw);
-        if(key && q.includes(key)) score += key.includes(" ") ? 3 : 1;
-      }
-      if(score > bestScore){best=item;bestScore=score;}
+  const maps = "https://www.google.com/maps/search/?api=1&query=Amreens%20academy%20%26%20makeover%20studio&query_place_id=ChIJb3bteaUXrjsRIJOmc2EQrmY";
+  let lastTopic = "";
+  const team = (reply, request) => ({
+    reply, link: {label:"Ask on WhatsApp", url:whatsapp("Hello Amreen’s Academy! " + request)}
+  });
+  function answerFor(question) {
+    const q = question.toLowerCase().replace(/[^a-z0-9₹]+/g," ").trim();
+    const previous = lastTopic;
+    lastTopic = "";
+    const fee = /\b(fees?|costs?|price|pricing|amount|charges?|how much|payment|fee structure|rupees?|kitna|eshtu)\b|₹/.test(q);
+    const times = /\b(batch(es)?|schedule|timings?|start date|when|weekends?|evenings?|sunday|daily|next class|availability|seats?|timetable)\b/.test(q);
+    const duration = /\b(duration|how long|how many days|length|days)\b/.test(q);
+    if (/^(hello|hi|hey|good morning|good evening|good afternoon)$/.test(q))
+      return {reply:"Hi! Are you looking for course details or planning a visit?"};
+    if (/^(thanks|thank you|thank u|ok|okay|great|bye)\b/.test(q) && q.split(" ").length <= 3)
+      return {reply:"You’re welcome! I’m here if you have another question."};
+    if (/\b(phone|call|number|whatsapp|human|person|staff|speak|contact|talk|counsellor)\b/.test(q))
+      return team("Call +91 81234 10118 or message the team on WhatsApp.", "Could I speak to someone about the course?");
+    if (/\b(address|location|directions?|map|located|where|reach)\b/.test(q))
+      return {reply:"We’re at #23, Bharath Nagar, Ashwath Nagar, 2nd Stage, Thanisandra Main Road, Bengaluru 560077. Call ahead if you’d like to visit.",link:{label:"Get directions",url:maps}};
+    if (/\b(visit|studio|come over)\b/.test(q))
+      return team("What day works for you? The team can confirm a time before you travel.","I’d like to arrange a studio visit. When can I come?");
+    if (/\b(kit|materials|brushes|products included|tools included|refund|discount|scholarship|online|remote|hostel|age|eligibility|beginner|beginners|no experience|placement|job|salary|accredited|government|mehendi|mehndi|henna|appointment|services?|makeover)\b/.test(q))
+      return team("I can’t confirm that for the current batch. The studio team can check for you.",question);
+    if (/\b(instal+ments?|emi|parts|split|monthly|pay later|pay in|due dates?)\b/.test(q) ||
+        (previous==="fees" && /^(yes|yeah|sure|please|how|yes please|how many|tell me more|can i split it)$/.test(q))) {
+      lastTopic="payments";
+      return team("You can pay the ₹30,000 in three instalments. The team can confirm each amount and due date.","Can you share the three instalment amounts and due dates?");
     }
-    if(best) return best;
-    if(/^(hi|hello|hey|good morning|good afternoon|good evening)$/.test(q)){
-      return {reply:"Hello! Welcome to Amreen's Academy. I can help with courses, fees, duration, certificates, location and enquiries. What would you like to know?"};
+    if (previous==="payments" && /^(how much|how much each|each|when|dates|when is it due)$/.test(q))
+      return team("I have the total fee, but not the breakdown. Ask the team for the payment schedule.","What are the amounts and deadlines for each instalment?");
+    if (/\b(certificate|certification|certified)\b/.test(q))
+      return {reply:"Yes, Amreen’s Academy issues a certificate when you successfully complete the 40-day course."};
+    if ((times && !/when.*(pay|due)/.test(q)) || /\b(enrol+|enrol+ment|admissions?|register|join|joining|apply|book|registration|start)\b/.test(q))
+      return team((fee ? "The full fee is ₹30,000. " : "")+"The course runs for 40 days. I don’t have live batch dates or seat counts. The team can confirm your preferred timing.","Could you share the next batch dates, timings and available seats? " + question);
+    if (fee || /\b(pay|fees)\b/.test(q)) {
+      lastTopic="fees";
+      return {reply:"₹30,000 covers all four modules in the 40-day course. Would you like to know how instalments work?"};
     }
-    return {reply:"I don't have a verified answer for that yet. I don't want to give you incorrect information. Please WhatsApp the academy and the team can help you directly.",link:{label:"Ask the academy on WhatsApp",url:whatsapp("Hello Amreen's Academy, I have a question: "+question)}};
+    if (previous==="fees" && /^no\b/.test(q)) return {reply:"Of course. What else would you like to know?"};
+    if (duration) return {reply:"It runs for 40 days. For daily class hours, check with the team before you enrol."};
+    if (/\b(only|alone|separate|separately)\b/.test(q))
+      return {reply:"The four modules are offered together. One enrolment covers the full course for ₹30,000."};
+    if (/\b(bridal|bride|wedding)\b/.test(q)) return {reply:"In bridal classes you plan a complete look, including eye makeup, hair and accessories.",link:{label:"Bridal topics",url:"bridal-artistry.html"}};
+    if (/\b(skin|facials?|aesthetics|skincare)\b/.test(q)) return {reply:"You’ll cover skin preparation, hygiene, product choices and client care.",link:{label:"Skin care topics",url:"skin-aesthetics.html"}};
+    if (/\b(hair|hairstyling|hairstyles?|styling)\b/.test(q)) return {reply:"You’ll practise sectioning, shaping and finishing hair for everyday and bridal looks.",link:{label:"Hair topics",url:"hair-styling.html"}};
+    if (/\b(courses?|makeup|make up|beauty|training|learn|syllabus|topics|modules?|curriculum|classes|program|details)\b/.test(q))
+      return {reply:"The 40-day course covers makeup, skin care, hair styling and bridal looks. Which one interests you?",link:{label:"See all modules",url:"courses.html"}};
+    return team("I’m not sure about that one. You can ask me about fees, classes or directions, or message the team.",question);
   }
   function send(text){
     const clean = text.trim();
@@ -113,5 +121,5 @@
     send(value);
   });
   document.addEventListener("keydown",function(event){if(event.key==="Escape"&&panel.classList.contains("is-open"))closeChat();});
-  addMessage("Hello! Welcome to Amreen's Academy. I can answer common questions about courses, fees, batches and contacting the academy. Choose a topic below or type your question.","bot");
+  addMessage("Hi! I’m the academy’s automated assistant. What would you like to know about the course?","bot");
 })();
