@@ -1,0 +1,189 @@
+.course-desktop-feature {
+  display: none;
+}
+
+@media (min-width: 651px) {
+  #courses.courses-section {
+    --course-ink: #081d39;
+    --course-blue: #184b98;
+    overflow: hidden;
+    padding: clamp(44px, 5vw, 82px) 0;
+    color: var(--course-ink);
+    background: linear-gradient(135deg, #fbf8f5, #f1ebe7);
+  }
+
+  #courses::before,
+  #courses > .fine-wave {
+    display: none;
+  }
+
+  #courses > .section-container {
+    width: min(90%, 1320px);
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .course-desktop-feature {
+    display: grid;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    grid-template-rows: auto auto auto;
+    column-gap: clamp(28px, 5vw, 86px);
+    align-content: center;
+    isolation: isolate;
+  }
+
+  .course-desktop-title {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0;
+    padding-bottom: clamp(14px, 2vw, 30px);
+    font-family: var(--heading);
+    line-height: .94;
+    text-transform: uppercase;
+  }
+
+  .course-desktop-title span,
+  .course-desktop-title strong {
+    display: block;
+  }
+
+  .course-desktop-title span {
+    margin-bottom: .24em;
+    font-size: clamp(26px, 4.45vw, 64px);
+    font-weight: 500;
+    letter-spacing: .015em;
+  }
+
+  .course-desktop-title strong {
+    font-size: clamp(45px, 7.5vw, 108px);
+    font-weight: 900;
+    letter-spacing: -.055em;
+  }
+
+  .course-desktop-focus {
+    position: relative;
+    grid-area: 2 / 1;
+    margin: 0;
+    padding-block: clamp(12px, 1.4vw, 23px);
+    color: #fff;
+    font-family: var(--heading);
+    font-size: clamp(18px, 2.35vw, 34px);
+    font-weight: 800;
+    line-height: 1.22;
+  }
+
+  .course-desktop-focus::before {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    width: 110vw;
+    left: calc((min(90vw, 1320px) - 100vw) / 2);
+    background: linear-gradient(105deg, #102950 0%, #1a4e9b 48%, #0a2249 100%);
+    content: "";
+  }
+
+  .course-desktop-details {
+    grid-area: 3 / 1;
+    padding-top: clamp(16px, 2vw, 29px);
+  }
+
+  .course-desktop-fees {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    margin: 0;
+    padding-block: clamp(12px, 1.5vw, 24px);
+    border-block: 1px solid var(--course-ink);
+    scroll-margin-top: 6rem;
+  }
+
+  .course-desktop-fees > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+
+  .course-desktop-fees > div + div {
+    padding-left: 12%;
+    border-left: 1px solid var(--course-ink);
+  }
+
+  .course-desktop-fees dd {
+    margin: 0;
+    font: 800 clamp(19px, 2.45vw, 36px)/1.12 var(--heading);
+    letter-spacing: -.035em;
+  }
+
+  .course-desktop-fees dt {
+    font-size: clamp(13px, 1.35vw, 20px);
+  }
+
+  .course-desktop-certificate {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: clamp(15px, 2vw, 29px) 0;
+    font-size: clamp(14px, 1.5vw, 22px);
+    line-height: 1.3;
+  }
+
+  .course-desktop-certificate svg {
+    flex: 0 0 clamp(28px, 3.2vw, 46px);
+    width: clamp(28px, 3.2vw, 46px);
+  }
+
+  .course-desktop-cta {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    gap: clamp(13px, 2vw, 27px);
+    padding: 12px clamp(18px, 2vw, 31px);
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(110deg, #081b37, #123772 58%, var(--course-blue));
+    box-shadow: 0 6px 18px rgba(8, 29, 57, .2);
+    font: 800 clamp(14px, 1.43vw, 21px)/1.25 var(--heading);
+  }
+
+  .course-desktop-cta:hover {
+    background: linear-gradient(110deg, #102950, #19488d 58%, #2258aa);
+  }
+
+  .course-desktop-cta:focus-visible {
+    outline: 2px solid var(--course-blue);
+    outline-offset: 4px;
+  }
+
+  .course-desktop-cta span {
+    font-size: 1.35em;
+    line-height: 1;
+  }
+
+  .course-desktop-portrait {
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    aspect-ratio: 5 / 5.5;
+    margin: 12px clamp(10px, 2vw, 28px) 0 0;
+    background: #fff;
+  }
+
+  .course-desktop-portrait::after {
+    position: absolute;
+    z-index: -1;
+    inset: -4% -5% -3% 7%;
+    border: clamp(10px, 2vw, 28px) solid var(--course-ink);
+    pointer-events: none;
+    content: "";
+  }
+
+  .course-desktop-portrait img {
+    align-self: end;
+    width: 100%;
+    height: 94%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}
