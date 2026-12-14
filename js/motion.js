@@ -2,27 +2,111 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progress = document.querySelector('.scroll-progress span');
   const header = document.querySelector('.site-header');
-  const revealTargets = document.querySelectorAll('.section-heading,.course-card,.career-heading,.career-description,.benefit-item,.academy-row,.why-item,.student-grid figure,.program-banner');
-  revealTargets.forEach((node, i) => {
-    if (!node.hasAttribute('data-reveal') && !node.hasAttribute('data-stagger')) {
-      node.setAttribute('data-reveal', i % 5 === 0 ? 'left' : 'up');
-      node.style.setProperty('--reveal-delay', ((i % 4) * 65) + 'ms');
+  // Native adaptations of React Bits Blur Text, Animated Content and Fade Content.
+  // https://reactbits.dev/text-animations/blur-text
+  // https://reactbits.dev/animations/animated-content
+  // https://reactbits.dev/animations/fade-content
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduce && 'IntersectionObserver' in window && Element.prototype.animate) {
+    const easing = 'cubic-bezier(.22, 1, .36, 1)';
+    const playing = new Set();
+
+    function reveal(element, frames, duration, delay = 0) {
+      const animation = element.animate(frames, { duration, delay, easing, fill: 'backwards' });
+      playing.add(animation);
+      animation.onfinish = animation.oncancel = () => playing.delete(animation);
     }
-  });
-  document.querySelectorAll('[data-stagger]').forEach(group => {
-    Array.from(group.children).forEach((child, i) => child.style.setProperty('--item-index', i));
-  });
-  if (reduce || !('IntersectionObserver' in window)) {
-    document.querySelectorAll('[data-reveal],[data-stagger]').forEach(n => n.classList.add('is-inview'));
-  } else {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-inview');
-        observer.unobserve(entry.target);
+
+    function blurText(heading) {
+      const frames = [
+        { opacity: 0, filter: 'blur(5px)', translate: '0 12px' },
+        { opacity: 1, filter: 'blur(0px)', translate: '0 0' }
+      ];
+      // Preserve existing line breaks, styled words, and the original accessible name.
+      if (heading.children.length || heading.matches('.course-mobile-details h2')) {
+        reveal(heading, frames, 540);
+        return;
+      }
+      const label = heading.textContent.trim();
+      heading.setAttribute('aria-label', label);
+      const words = label.split(/\s+/).map(word => {
+        const span = document.createElement('span');
+        span.className = 'reveal-word';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = word;
+        return span;
       });
-    }, { threshold: .14, rootMargin: '0px 0px -5% 0px' });
-    document.querySelectorAll('[data-reveal],[data-stagger]').forEach(n => observer.observe(n));
+      heading.replaceChildren();
+      words.forEach((word, index) => {
+        if (index) heading.append(' ');
+        heading.append(word);
+        reveal(word, frames, 480, Math.min(index * 48, 290));
+      });
+    }
+
+    const titles = 'main .page-hero h1, main h2:not(#dialog-title), .course-desktop-focus';
+    const photos = '.course-desktop-portrait, .course-mobile-photo, .page-hero__visual, .split-feature__image, .student-grid figure';
+    const items = [
+      '[data-reveal]', '[data-stagger] > *', '.career-description', '.benefit-item',
+      '.academy-row', '.why-item', '.program-banner', '.film-card', '.films-footer',
+      '.instagram-live', '.review-quote-grid blockquote', '.page-course-card',
+      '.featured-course', '.course-investment', '.contact-panel', '.map-panel',
+      '.faq-item', '.article-card', '.page-cta', '.program-offer-cell',
+      '.course-mobile-metrics', '.course-desktop-fees', '.course-mobile-certificate',
+      '.course-desktop-certificate', '.course-mobile-cta', '.course-desktop-cta',
+      '.course-answer table', '.hero-book', '.mobile-hero-phrase', '.page-hero__actions'
+    ].join(',');
+    const observer = new IntersectionObserver(entries => {
+      const groups = new Map();
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        observer.unobserve(element);
+        if (preference.matches || element.matches(':focus-within')) continue;
+        if (element.matches(titles)) {
+          blurText(element);
+          continue;
+        }
+        const parent = element.parentElement;
+        const index = groups.get(parent) || 0;
+        groups.set(parent, index + 1);
+        const delay = Math.min(index * 65, 195);
+        if (element.matches(photos)) {
+          reveal(element, [
+            { opacity: 0, scale: '.965', translate: '0 16px' },
+            { opacity: 1, scale: '1', translate: '0 0' }
+          ], 680, delay);
+        } else {
+          reveal(element, [
+            { opacity: 0, translate: '0 15px' },
+            { opacity: 1, translate: '0 0' }
+          ], 490, delay);
+        }
+      }
+    }, { rootMargin: '0px 0px -3% 0px' });
+
+    document.querySelectorAll([titles, photos, items].join(',')).forEach(element => {
+      // Animate headings independently of their containers.
+      if (element.querySelector('h1, h2')) {
+        element.querySelectorAll(':scope > p, :scope > ul').forEach(child => observer.observe(child));
+      } else {
+        observer.observe(element);
+      }
+    });
+
+    if (window.matchMedia('(max-width: 650px)').matches) {
+      document.querySelectorAll('#hero-title .hero-title-word, #hero-title .hero-title-academy')
+        .forEach((line, index) => reveal(line, [
+          { opacity: 0, filter: 'blur(4px)', translate: '0 10px' },
+          { opacity: 1, filter: 'blur(0px)', translate: '0 0' }
+        ], 560, index * 85));
+    }
+    preference.addEventListener('change', () => {
+      if (preference.matches) {
+        observer.disconnect();
+        playing.forEach(animation => animation.cancel());
+      }
+    });
   }
   let raf = 0;
   const updateScroll = () => {

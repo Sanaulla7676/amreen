@@ -1,33 +1,6 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Scroll reveal: blur, lift, scale and stagger. All elements remain readable without JS.
-  const revealSelectors = [
-    '.films-heading', '.film-card', '.films-footer', '.instagram-live',
-    '.review-strip__lead', '.review-quote-grid blockquote',
-    '.page-course-card', '.featured-course', '.course-investment',
-    '.contact-panel', '.map-panel', '.faq-item', '.article-card', '.page-cta',
-    '.program-offer-cell'
-  ].join(',');
-  const revealItems = document.querySelectorAll(revealSelectors);
-  revealItems.forEach((element, index) => {
-    element.classList.add('motion-reveal');
-    element.style.setProperty('--motion-delay', (index % 4) * 85 + 'ms');
-  });
-
-  if (reduce || !('IntersectionObserver' in window)) {
-    revealItems.forEach(element => element.classList.add('is-motion-visible'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-motion-visible');
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: .13, rootMargin: '0px 0px -5% 0px' });
-    revealItems.forEach(element => revealObserver.observe(element));
-  }
-
   // Spotlight/glare follows the pointer on the real academy video cards.
   if (!reduce && window.matchMedia('(pointer:fine)').matches) {
     document.querySelectorAll('.film-card').forEach(card => {

@@ -69,22 +69,22 @@
     if (/\b(instal+ments?|emi|parts|split|monthly|pay later|pay in|due dates?)\b/.test(q) ||
         (previous==="fees" && /^(yes|yeah|sure|please|how|yes please|how many|tell me more|can i split it)$/.test(q))) {
       lastTopic="payments";
-      return team("You can pay the ₹30,000 in three instalments. The team can confirm each amount and due date.","Can you share the three instalment amounts and due dates?");
+      return team("You can pay the ₹29,999 in three instalments. The team can confirm each amount and due date.","Can you share the three instalment amounts and due dates?");
     }
     if (previous==="payments" && /^(how much|how much each|each|when|dates|when is it due)$/.test(q))
       return team("I have the total fee, but not the breakdown. Ask the team for the payment schedule.","What are the amounts and deadlines for each instalment?");
     if (/\b(certificate|certification|certified)\b/.test(q))
       return {reply:"Yes, Amreen’s Academy issues a certificate when you successfully complete the 40-day course."};
     if ((times && !/when.*(pay|due)/.test(q)) || /\b(enrol+|enrol+ment|admissions?|register|join|joining|apply|book|registration|start)\b/.test(q))
-      return team((fee ? "The full fee is ₹30,000. " : "")+"The course runs for 40 days. I don’t have live batch dates or seat counts. The team can confirm your preferred timing.","Could you share the next batch dates, timings and available seats? " + question);
+      return team((fee ? "The full fee is ₹29,999. " : "")+"The course runs for 40 days. I don’t have live batch dates or seat counts. The team can confirm your preferred timing.","Could you share the next batch dates, timings and available seats? " + question);
     if (fee || /\b(pay|fees)\b/.test(q)) {
       lastTopic="fees";
-      return {reply:"₹30,000 covers all four modules in the 40-day course. Would you like to know how instalments work?"};
+      return {reply:"₹29,999 covers all four modules in the 40-day course. Would you like to know how instalments work?"};
     }
     if (previous==="fees" && /^no\b/.test(q)) return {reply:"Of course. What else would you like to know?"};
     if (duration) return {reply:"It runs for 40 days. For daily class hours, check with the team before you enrol."};
     if (/\b(only|alone|separate|separately)\b/.test(q))
-      return {reply:"The four modules are offered together. One enrolment covers the full course for ₹30,000."};
+      return {reply:"The four modules are offered together. One enrolment covers the full course for ₹29,999."};
     if (/\b(bridal|bride|wedding)\b/.test(q)) return {reply:"In bridal classes you plan a complete look, including eye makeup, hair and accessories.",link:{label:"Bridal topics",url:"bridal-artistry.html"}};
     if (/\b(skin|facials?|aesthetics|skincare)\b/.test(q)) return {reply:"You’ll cover skin preparation, hygiene, product choices and client care.",link:{label:"Skin care topics",url:"skin-aesthetics.html"}};
     if (/\b(hair|hairstyling|hairstyles?|styling)\b/.test(q)) return {reply:"You’ll practise sectioning, shaping and finishing hair for everyday and bridal looks.",link:{label:"Hair topics",url:"hair-styling.html"}};
