@@ -26,7 +26,7 @@
   .course-desktop-feature {
     display: grid;
     grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: 1fr max-content 1.4fr;
     column-gap: clamp(28px, 5vw, 86px);
     align-content: center;
     isolation: isolate;
@@ -174,12 +174,20 @@
     position: absolute;
     z-index: -1;
     inset: -4% -5% -3% 7%;
-    border: clamp(10px, 2vw, 28px) solid var(--course-ink);
+    background: var(--course-ink);
     pointer-events: none;
     content: "";
   }
 
+  .course-desktop-portrait::before {
+    position: absolute;
+    inset: 0;
+    background: white;
+    content: "";
+  }
+
   .course-desktop-portrait img {
+    position: relative;
     align-self: end;
     width: 100%;
     height: 94%;
