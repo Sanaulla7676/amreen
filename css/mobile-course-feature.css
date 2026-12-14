@@ -95,6 +95,7 @@
     gap: 10px !important;
   }
 
+  #home .mobile-hero-pagination i.is-active,
   #home .mobile-hero-pagination i {
     width: 4px !important;
     height: 4px !important;
@@ -120,7 +121,7 @@
     position: relative;
     container-type: inline-size;
     aspect-ratio: 467 / 949;
-    background: linear-gradient(45deg, #192e49 0% 15%, #faf3f0 35%);
+    background: linear-gradient(45deg, #192e49 0% 17%, #faf3f0 32%);
     color: #071630;
   }
 
@@ -152,7 +153,7 @@
   }
 
   .course-mobile-back-frame {
-    inset: 65% 13% 1.5% 14%;
+    inset: 65% 24% 1.5% 14%;
     background: #071329;
   }
 
@@ -163,9 +164,9 @@
   }
 
   #courses .course-mobile-photo {
-    inset: auto 16% 12% auto;
-    width: 76%;
-    height: 75%;
+    inset: auto 15% 11% auto;
+    width: 75%;
+    height: 72%;
     object-fit: contain;
     object-position: center bottom;
     z-index: 3;
@@ -192,12 +193,12 @@
     text-shadow: 0 1cqw 1cqw #09132845;
   }
 
-  #courses .course-mobile-details h2,
-  .course-mobile-certificate > span:last-child {
+  #courses .course-mobile-details h2 {
     color: transparent;
-    background: linear-gradient(100deg, white 27%, #111 47%);
+    width: fit-content;
+    background: linear-gradient(100deg, #06152e, #121212);
     background-clip: text;
-    filter: drop-shadow(0 .6cqw .5cqw #0004);
+    filter: drop-shadow(0 1px 1px #fffc);
   }
 
   #courses .course-mobile-details h2 {
@@ -244,14 +245,24 @@
 
   .course-mobile-certificate {
     position: absolute;
-    inset: 83.8% 0 auto 2.2%;
+    inset: 83.8% 23% auto 2.2%;
     display: flex;
     align-items: center;
     gap: 1.6cqw;
     font: 600 3.56cqw/1.2 var(--body);
   }
 
+  #courses .course-mobile-certificate > span:last-child {
+    color: white;
+    background: #142c4d;
+    padding: 1.4cqw 2cqw;
+    border-radius: 1.5cqw;
+    font-size: 3.3cqw;
+    filter: none;
+  }
+
   .certificate-art {
+    flex: none;
     position: relative;
     overflow: hidden;
     width: 29.5cqw;
